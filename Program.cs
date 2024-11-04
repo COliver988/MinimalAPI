@@ -1,11 +1,16 @@
+Random r = new Random();
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
 app.MapGet("/", () => "Hello World!");
 app.MapPost("/", () => "success");
-app.MapGet("/exception", () => 
+app.MapPost("/exception", () => 
 {
-    throw new InvalidOperationException("Sample Exception");
+    if (r.Next(1,3) == 2)
+      throw new InvalidOperationException("Sample Exception");
+    else
+      return "success";
 });
 
 app.Run();
